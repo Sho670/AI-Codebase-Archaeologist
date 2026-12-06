@@ -1,0 +1,168 @@
+/**
+ * Shared constants for the analysis engine.
+ * Single source of truth for extension → language mappings,
+ * language colors, config file patterns, and framework signals.
+ */
+
+// ─── Extension → language ──────────────────────────────────────────────────
+
+const EXT_LANGUAGE = {
+  js:    'JavaScript',
+  jsx:   'JavaScript',
+  ts:    'TypeScript',
+  tsx:   'TypeScript',
+  mjs:   'JavaScript',
+  cjs:   'JavaScript',
+  py:    'Python',
+  rb:    'Ruby',
+  go:    'Go',
+  rs:    'Rust',
+  java:  'Java',
+  kt:    'Kotlin',
+  swift: 'Swift',
+  c:     'C',
+  cpp:   'C++',
+  cc:    'C++',
+  cs:    'C#',
+  php:   'PHP',
+  html:  'HTML',
+  htm:   'HTML',
+  css:   'CSS',
+  scss:  'SCSS',
+  sass:  'SCSS',
+  less:  'CSS',
+  json:  'JSON',
+  json5: 'JSON',
+  yaml:  'YAML',
+  yml:   'YAML',
+  toml:  'TOML',
+  xml:   'XML',
+  sql:   'SQL',
+  sh:    'Shell',
+  bash:  'Shell',
+  zsh:   'Shell',
+  md:    'Markdown',
+  mdx:   'Markdown',
+  vue:   'Vue',
+  svelte:'Svelte',
+}
+
+// ─── Parseable source file extensions (Babel or file-level) ───────────────
+
+const PARSEABLE_EXTS = new Set(['js', 'jsx', 'ts', 'tsx', 'mjs', 'cjs'])
+const PYTHON_EXTS    = new Set(['py'])
+
+// ─── Language colors ──────────────────────────────────────────────────────
+
+const LANG_COLORS = {
+  JavaScript: '#F7DF1E',
+  TypeScript: '#3178C6',
+  Python:     '#3B82F6',
+  HTML:       '#E34C26',
+  CSS:        '#563D7C',
+  SCSS:       '#C6538C',
+  JSON:       '#6B7280',
+  YAML:       '#CB171E',
+  Shell:      '#89E051',
+  Markdown:   '#94A3B8',
+  Vue:        '#41B883',
+  Svelte:     '#FF3E00',
+  Ruby:       '#CC342D',
+  Go:         '#00ADD8',
+  Rust:       '#DEA584',
+  Java:       '#B07219',
+  'C++':      '#F34B7D',
+  C:          '#555555',
+  'C#':       '#178600',
+  PHP:        '#4F5D95',
+  Kotlin:     '#A97BFF',
+}
+
+// ─── Well-known configuration filenames ──────────────────────────────────
+
+const CONFIG_FILES = new Set([
+  'package.json', 'package-lock.json', 'yarn.lock', 'pnpm-lock.yaml',
+  'tsconfig.json', 'jsconfig.json',
+  'vite.config.js', 'vite.config.ts',
+  'webpack.config.js', 'webpack.config.ts',
+  'rollup.config.js', 'rollup.config.ts',
+  'babel.config.js', 'babel.config.json', '.babelrc',
+  'eslint.config.js', 'eslint.config.ts', '.eslintrc', '.eslintrc.js', '.eslintrc.json',
+  '.prettierrc', '.prettierrc.js', '.prettierrc.json',
+  'tailwind.config.js', 'tailwind.config.ts',
+  'postcss.config.js', 'postcss.config.ts',
+  'jest.config.js', 'jest.config.ts',
+  'vitest.config.js', 'vitest.config.ts',
+  '.env', '.env.example', '.env.local', '.env.production',
+  'dockerfile', 'docker-compose.yml', 'docker-compose.yaml',
+  '.gitignore', '.gitattributes',
+  'readme.md', 'readme.txt', 'license', 'license.md',
+  '.nvmrc', '.node-version',
+  'requirements.txt', 'setup.py', 'setup.cfg', 'pyproject.toml', 'poetry.lock',
+  'cargo.toml', 'cargo.lock',
+  'go.mod', 'go.sum',
+  'gemfile', 'gemfile.lock',
+])
+
+// ─── Framework detection: package name → { name, category } ─────────────
+
+const FRAMEWORK_SIGNALS = {
+  react:            { name: 'React',         category: 'Frontend Framework' },
+  'react-dom':      { name: 'React',         category: 'Frontend Framework' },
+  'react-native':   { name: 'React Native',  category: 'Mobile Framework'   },
+  vue:              { name: 'Vue.js',         category: 'Frontend Framework' },
+  '@vue/core':      { name: 'Vue.js',         category: 'Frontend Framework' },
+  angular:          { name: 'Angular',        category: 'Frontend Framework' },
+  '@angular/core':  { name: 'Angular',        category: 'Frontend Framework' },
+  svelte:           { name: 'Svelte',         category: 'Frontend Framework' },
+  '@sveltejs/kit':  { name: 'SvelteKit',      category: 'Full-stack Framework' },
+  next:             { name: 'Next.js',        category: 'Full-stack Framework' },
+  'next.js':        { name: 'Next.js',        category: 'Full-stack Framework' },
+  nuxt:             { name: 'Nuxt.js',        category: 'Full-stack Framework' },
+  express:          { name: 'Express',        category: 'Backend Framework'  },
+  fastify:          { name: 'Fastify',        category: 'Backend Framework'  },
+  koa:              { name: 'Koa',            category: 'Backend Framework'  },
+  hapi:             { name: 'Hapi',           category: 'Backend Framework'  },
+  nestjs:           { name: 'NestJS',         category: 'Backend Framework'  },
+  '@nestjs/core':   { name: 'NestJS',         category: 'Backend Framework'  },
+  vite:             { name: 'Vite',           category: 'Build Tool'         },
+  webpack:          { name: 'Webpack',        category: 'Build Tool'         },
+  rollup:           { name: 'Rollup',         category: 'Build Tool'         },
+  parcel:           { name: 'Parcel',         category: 'Build Tool'         },
+  tailwindcss:      { name: 'Tailwind CSS',   category: 'CSS Framework'      },
+  '@tailwindcss/vite': { name: 'Tailwind CSS v4', category: 'CSS Framework' },
+  bootstrap:        { name: 'Bootstrap',      category: 'CSS Framework'      },
+  jest:             { name: 'Jest',           category: 'Testing'            },
+  vitest:           { name: 'Vitest',         category: 'Testing'            },
+  mocha:            { name: 'Mocha',          category: 'Testing'            },
+  mongoose:         { name: 'Mongoose',       category: 'ODM/ORM'            },
+  sequelize:        { name: 'Sequelize',      category: 'ODM/ORM'            },
+  prisma:           { name: 'Prisma',         category: 'ODM/ORM'            },
+  '@prisma/client': { name: 'Prisma',         category: 'ODM/ORM'            },
+  typeorm:          { name: 'TypeORM',        category: 'ODM/ORM'            },
+  graphql:          { name: 'GraphQL',        category: 'API Layer'          },
+  'apollo-server':  { name: 'Apollo Server',  category: 'API Layer'          },
+  axios:            { name: 'Axios',          category: 'HTTP Client'        },
+  redux:            { name: 'Redux',          category: 'State Management'   },
+  '@reduxjs/toolkit': { name: 'Redux Toolkit', category: 'State Management' },
+  zustand:          { name: 'Zustand',        category: 'State Management'   },
+  mobx:             { name: 'MobX',           category: 'State Management'   },
+  zod:              { name: 'Zod',            category: 'Validation'         },
+  joi:              { name: 'Joi',            category: 'Validation'         },
+  dotenv:           { name: 'dotenv',         category: 'Configuration'      },
+  cors:             { name: 'cors',           category: 'Middleware'         },
+  helmet:           { name: 'Helmet',         category: 'Security'           },
+  jsonwebtoken:     { name: 'JWT',            category: 'Authentication'     },
+  passport:         { name: 'Passport',       category: 'Authentication'     },
+  socket:           { name: 'Socket.io',      category: 'Real-time'          },
+  'socket.io':      { name: 'Socket.io',      category: 'Real-time'          },
+}
+
+module.exports = {
+  EXT_LANGUAGE,
+  PARSEABLE_EXTS,
+  PYTHON_EXTS,
+  LANG_COLORS,
+  CONFIG_FILES,
+  FRAMEWORK_SIGNALS,
+}
