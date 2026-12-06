@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme {
+  /* ── Light theme tokens ──────────────────────────────────────────────── */
+  --color-bg:              #F8FAFC;
+  --color-surface:         #FFFFFF;
+  --color-surface-raised:  #F1F5F9;
+  --color-sidebar:         #FFFFFF;
+  --color-topbar:          #FFFFFF;
+  --color-border:          #E2E8F0;
+  --color-border-strong:   #CBD5E1;
+
+  /* Primary / Secondary */
+  --color-primary:         #6366F1;
+  --color-primary-hover:   #4F46E5;
+  --color-secondary:       #0EA5E9;
+
+  /* Text */
+  --color-text:            #0F172A;
+  --color-text-secondary:  #475569;
+  --color-muted:           #64748B;
+  --color-dimmed:          #94A3B8;
+
+  /* Code areas stay dark */
+  --color-code-bg:         #0F1629;
+  --color-code-surface:    #172033;
+  --color-code-border:     #1E2D45;
+}
+
+html, body, #root {
+  background-color: #F8FAFC;
+  color: #0F172A;
+  font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #CBD5E1 transparent;
+}
+*::-webkit-scrollbar { width: 6px; height: 6px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
+*::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+/* Code/dark-surface scrollbar override */
+.dark-scroll * {
+  scrollbar-color: #1E2D45 transparent;
+}
+.dark-scroll *::-webkit-scrollbar-thumb { background: #1E2D45; }
