@@ -5,7 +5,7 @@ A full-stack web application that lets you enter any public GitHub repository UR
 ---
 
 ---
-# 1. 🎯 What Problem Does It Solve?
+## What Problem Does It Solve?
 
 When developers join an existing project, they often face questions like:
 
@@ -24,7 +24,7 @@ The goal is to make understanding an unfamiliar codebase much faster.
 
 ---
 
-# 2. 👤 User Flow
+## User Flow
 
 The complete Version 1 flow:
 
@@ -68,8 +68,7 @@ The complete Version 1 flow:
 ```
 
 
-
-3. 🛠️ Tech Stack
+## Tech Stack
 
    
 Frontend
